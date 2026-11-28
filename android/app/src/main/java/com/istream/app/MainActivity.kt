@@ -10,6 +10,8 @@ import android.webkit.WebViewClient
 import android.webkit.WebResourceRequest
 import android.graphics.Color
 import android.widget.FrameLayout
+import android.content.Intent
+import android.net.Uri
 
 class MainActivity : Activity() {
     private lateinit var webView: WebView
@@ -26,12 +28,17 @@ class MainActivity : Activity() {
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
                 val url = request?.url?.toString() ?: return false
-                return !(url.startsWith("https://istream-ckl.pages.dev/") ||
-                         url.startsWith("https://api.themoviedb.org/") ||
-                         url.startsWith("https://image.tmdb.org/") ||
-                         url.startsWith("https://www.themoviedb.org/") ||
-                         url.startsWith("https://www.imdb.com/") ||
-                         url.startsWith("https://www.youtube-nocookie.com/"))
+                val internal = url.startsWith("https://istream-ckl.pages.dev/") ||
+                    url.startsWith("https://api.themoviedb.org/") ||
+                    url.startsWith("https://image.tmdb.org/") ||
+                    url.startsWith("https://www.themoviedb.org/") ||
+                    url.startsWith("https://www.imdb.com/") ||
+                    url.startsWith("https://www.youtube-nocookie.com/")
+                if (!internal) {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                    return true
+                }
+                return false
             }
         }
         webView.webChromeClient = WebChromeClient()
