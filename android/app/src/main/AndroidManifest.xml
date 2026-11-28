@@ -3,6 +3,8 @@
     <application
         android:allowBackup="false"
         android:label="Istream"
+        android:icon="@drawable/istream_icon"
+        android:roundIcon="@drawable/istream_icon"
         android:theme="@android:style/Theme.Material.NoActionBar"
         android:usesCleartextTraffic="false"
         android:hardwareAccelerated="true">
