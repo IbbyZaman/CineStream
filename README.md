@@ -1,24 +1,22 @@
 # Istream
-Responsive streaming-app prototype inspired by the supplied Android TV reference APK.
 
-## Prototype features
-- Home, Movies, TV Series, Search, My List and History
-- Featured hero, title rails, catalogue grid and detail dialog
-- Player interface shell
-- Local watchlist and recently opened history
-- Installable PWA shell for Android Chrome
-- Cloudflare Pages Function health endpoint backed by D1
+Istream is a responsive movie and TV discovery app with a dedicated Android application wrapper.
 
-## Cloudflare resources
-- Pages project: istream
-- D1 database: istream-db (EU jurisdiction)
-- Pages D1 binding: DB
-- Health endpoint: /api/health
+## Website
+https://istream-ckl.pages.dev/
 
-Apply migrations/0001_init.sql to istream-db before enabling account features.
+## Catalogue
+Connect a TMDB API Read Access Token in Settings to load live movie and TV metadata, posters, backdrops, ratings, search results and trailers. IMDb title links are shown when TMDB supplies an IMDb ID. The token is stored locally on the device; it is not committed to this repository.
 
-## Media rights
-The player is currently a UI shell. Connect only public-domain media, content you own, or streams for which you have distribution permission. The demo catalogue is illustrative, not a live licensed catalogue.
+TMDB attribution is displayed in the app footer. This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 ## Android
-The PWA can be installed from Chrome on Android. A signed native APK wrapper is a later packaging step and is not included in this web prototype yet.
+The Android source is in android/. GitHub Actions builds a debug APK when Android files are changed on the istream-build branch. Download the Istream-Android-debug artifact from the workflow run.
+
+The Android app is a native launcher wrapping the responsive Istream web experience. A Play Store release requires a separately managed release signing key and Play Console setup.
+
+## Playback
+Istream includes official trailer previews via YouTube embeds. Full-length playback is not bundled. Only connect public-domain films, media you own, or streams you have permission to distribute.
+
+## Current limitations
+Watchlist data is currently stored on the device. Cloud account sign-in and synchronised playback progress are not yet enabled.
