@@ -1,0 +1,1 @@
+export async function onRequestGet({ env }) { try { const row = await env.DB.prepare("SELECT 1 AS ok").first(); return Response.json({ app: "Istream", status: row && row.ok === 1 ? "ok" : "degraded" }); } catch { return Response.json({ app: "Istream", status: "database_unavailable" }, { status: 503 }); } }
